@@ -1,0 +1,21 @@
+#lesson{position:fixed;z-index:30;right:18px;bottom:18px;width:min(350px,calc(100vw - 24px));max-height:min(620px,calc(100dvh - 90px));display:flex;flex-direction:column;overflow:hidden;color:#1d2733;background:#fffdf8;border:1px solid #c9c2b2;border-radius:12px;box-shadow:0 14px 44px #0007;font:13px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+#lesson[hidden]{display:none}
+#lesson .lessonHead{display:flex;align-items:center;gap:10px;padding:9px 12px 9px 16px;background:#21566b;color:#fff;cursor:move;touch-action:none;user-select:none}
+#lesson .lessonHead span{margin-left:auto;font-size:12px}
+#lesson .lessonBody{overflow:auto;padding:4px 16px 12px}
+#lesson h2{font-size:16px;line-height:1.4;margin:10px 0 6px;color:#1d2733}
+#lesson h3{font-size:12px;margin:12px 0 2px;padding:0;border:0;color:#21566b}
+#lesson p{font-size:13px;margin:0;color:#1d2733;overflow-wrap:anywhere;white-space:pre-line}
+#lesson details{margin-top:12px;padding:8px 10px;border:1px solid #d8d1c0;border-radius:7px;background:#f6f1e4}
+#lesson summary{cursor:pointer;font-weight:600;color:#21566b}
+#lesson details p{margin-top:6px}
+#lesson button{font:inherit;color:#21566b;background:#fff;border:1px solid #9fb5bd;border-radius:6px;padding:5px 12px;cursor:pointer}
+#lesson button:hover:enabled{background:#e4eef1}
+#lesson button:disabled{opacity:.4;cursor:default}
+#lesson .lessonHead button{border:0;background:none;color:#fff;font-size:19px;line-height:1;padding:4px 7px}
+#lesson .lessonHead button:hover{background:#ffffff2b}
+#lesson #lessonSet{margin-top:7px}
+#lesson .lessonFoot{display:flex;justify-content:space-between;padding:9px 16px;border-top:1px solid #e0dacb}
+#lesson #lessonNext{color:#fff;background:#21566b;border-color:#21566b}
+#lesson :focus-visible{outline:2px solid #c9792b;outline-offset:2px}
+[data-language]{display:inline-flex;gap:2px;flex:none;white-space:nowrap}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja" data-app="hksim"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HKsim Monitor</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lesson.css">
+<script defer src="i18n.js"></script><script defer src="strings.js"></script><script defer src="lesson.js"></script>
+<script type="module" src="app.js"></script></head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+<ellipse cx="20" cy="20" rx="16" ry="9" transform="rotate(-35 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="9" transform="rotate(35 20 20)"/><circle cx="20" cy="20" r="3.6" fill="currentColor"/><circle cx="31" cy="10" r="2" fill="#fff"/></svg>HKsim<span>Monitor</span></div>
+<span id="kind" hidden></span>
+<div class="push"></div><button id="source" data-i18n="connecting" data-i18n-attr="title:inputStatus"></button>
+<button id="returnViewer" data-i18n="returnViewer" hidden></button>
+<button id="samples" disabled aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="samples"></span></button>
+<button id="open" class="primary" disabled aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8V5a1 1 0 0 1 1-1h6l2 3h7a1 1 0 0 1 1 1v2M3 20l-1-9h20l-3 9z" stroke-linejoin="round"/></svg><span data-i18n="openFile"></span></button>
+<button id="lessonButton" data-i18n="lesson.button"></button>
+<div class="segment" data-language></div>
+<button id="help" data-i18n-attr="title:guide aria-label:guide">?</button>
+</header>
+<div id="notice" role="alert" hidden></div>
+<main id="viewer">
+<section class="toolbar">
+<span class="kicker">ENTRY</span><button id="prev" data-i18n-attr="aria-label:prev title:prev">‹</button><input type="number" min="0" id="entry" value="0" data-i18n-attr="aria-label:entry"><span id="count"></span><button id="next" data-i18n-attr="aria-label:next title:next">›</button>
+<div class="eventInfo"><div><strong id="eventName"></strong> <span id="case"></span></div><button id="reaction" data-i18n-attr="aria-label:reaction"></button></div>
+<select id="series" data-i18n-attr="aria-label:series"><option value="digits" data-i18n="series.digits"></option><option value="photons" data-i18n="series.photons"></option></select>
+<select id="metric" data-i18n-attr="aria-label:metric"><option value="q" data-i18n="metric.q"></option><option value="n" data-i18n="metric.n"></option><option value="t" data-i18n="metric.t"></option><option value="dt" data-i18n="metric.dt"></option><option value="res" data-i18n="metric.res"></option></select>
+</section>
+<div class="workspace">
+<aside class="left">
+<h3 data-i18n="structure"></h3>
+<div class="section" id="example" hidden></div>
+<div class="section"><h4 data-i18n="gates"></h4><div id="gates"></div></div>
+<div class="section"><h4 data-i18n="signals"></h4><div id="signals"></div></div>
+</aside>
+<div class="middle">
+<section id="scene">
+<div class="layerBox"><strong data-i18n="detector"></strong><div class="segment" id="layer" role="group" data-i18n-attr="aria-label:detector">
+<button data-layer="ID" data-i18n="layer.ID"></button><button data-layer="ID2">ID2</button><button data-layer="OD" data-i18n="layer.OD"></button><button data-layer="pair" data-i18n="layer.pair"></button></div><span id="layerHint"></span></div>
+<div class="sceneTools"><div class="segment" id="modes"><button data-mode="2">2D</button><button data-mode="3">3D</button><button data-mode="both" data-i18n="mode.both"></button><button data-mode="compare" data-i18n="mode.compare" data-i18n-attr="title:mode.compareHint"></button><button data-mode="rings" data-i18n="mode.rings" data-i18n-attr="title:mode.ringsHint" hidden></button></div>
+<button id="projection" hidden>3D</button><div class="push"></div>
+<button id="family" data-i18n="zoomDecay" hidden></button><button id="focusTrack" hidden></button><label><input type="checkbox" id="truth" checked><span data-i18n="truth"></span></label><button id="reset" data-i18n-attr="title:resetView aria-label:resetView">↺</button><button id="export" data-i18n-attr="title:saveHint aria-label:save">↓</button></div>
+<div id="compareControls" hidden><select id="refGate" data-i18n-attr="aria-label:ref.gate"></select><input type="number" id="refLo" data-i18n-attr="aria-label:ref.start"><span>–</span><input type="number" id="refHi" data-i18n-attr="aria-label:ref.end"><span>ns</span></div>
+<div id="ringControls" hidden><label><span data-i18n="ring.other"></span> <select id="ringOther"></select></label></div>
+<div id="familyBar" hidden><select id="familyList" data-i18n-attr="aria-label:chooseDecay"></select><span id="familyTime"></span><span class="push"></span><span data-i18n="neutrinoNote"></span></div>
+<div id="trackKey" hidden><span data-i18n="key.light"></span><span><i></i><span data-i18n="key.lit"></span></span><span><i class="dotted"></i><span data-i18n="key.unlit"></span></span><span><i class="dashed"></i><span data-i18n="key.unknown"></span></span><span id="decayKey"></span><span class="push"></span><span id="trackName"></span></div>
+<div class="plot"><canvas id="detector" role="img" data-i18n-attr="aria-label:detectorView"></canvas><div id="tip" hidden></div></div>
+<div class="legend"><span id="unit"></span><button id="range" data-i18n-attr="title:rangeHint aria-label:rangeHint"><span id="min"></span><i></i><span id="max"></span></button><span id="clip"></span><span class="push"></span><span id="summary"></span></div>
+</section>
+<section class="time"><p id="spatialNote" data-i18n="spatialNote" hidden></p>
+<div class="row"><strong data-i18n="hitTime"></strong><span id="basis"></span><span class="push"></span>
+<input id="lo" type="number" data-i18n-attr="aria-label:win.start">–<input id="hi" type="number" data-i18n-attr="aria-label:win.end"> ns
+<button id="zoom" data-i18n="win.zoom"></button><button id="full" data-i18n="win.full"></button></div>
+<div class="chart"><canvas id="hist" role="img" data-i18n-attr="aria-label:histView"></canvas></div>
+</section>
+</div>
+<aside class="right">
+<h3 data-i18n="inspector"></h3>
+<div class="segment" id="tabs"><button data-tab="pmt">PMT</button><button data-tab="particle" data-i18n="tab.particle"></button><button data-tab="vertex" data-i18n="tab.vertex"></button></div>
+<div id="pmt"></div><div id="particle" hidden></div>
+<div id="vertex" hidden>
+<h4 data-i18n="vtx.true"></h4><select id="vtx" data-i18n-attr="aria-label:vtx.true"></select><p id="truthPos"></p>
+<h4 data-i18n="vtx.reco"></h4><select id="fit" data-i18n-attr="aria-label:vtx.reco"></select>
+<p id="frameLabel" data-i18n="vtx.frame"></p><div class="xyz"><input type="number" id="x" placeholder="x"><input type="number" id="y" placeholder="y"><input type="number" id="z" placeholder="z"></div>
+<div class="row"><input id="fitTime" type="number" placeholder="t₀ ns"><button id="saveFit" class="primary" data-i18n="vtx.add"></button></div>
+<label class="file"><span data-i18n="vtx.import"></span><input id="import" type="file" accept=".json"></label>
+<div id="delta"></div>
+<h4 data-i18n="corr.title"></h4>
+<p data-i18n="corr.source"></p>
+<select id="correction" data-i18n-attr="aria-label:corr.source"><option value="truth" data-i18n="corr.truth"></option><option value="fit" data-i18n="corr.fit"></option></select>
+<p data-i18n="corr.speed"></p><input type="number" id="speed" value="22" min="0" step=".1" data-i18n-attr="aria-label:corr.speed">
+</div>
+</aside>
+</div>
+<footer><span id="status"></span><span class="push"></span><span><b class="rings"></b> <span data-i18n="foot.selected"></span>　<span class="vertexDot">●</span> <span data-i18n="foot.vertex"></span>　○ <span data-i18n="foot.nohit"></span>　· <span data-i18n="foot.outside"></span>　× <span data-i18n="foot.missing"></span>　◌ <span data-i18n="foot.clipped"></span></span></footer>
+</main>
+<dialog id="modal" aria-labelledby="title"><div class="row"><h2 id="title"></h2><span class="push"></span><button id="close" data-i18n-attr="aria-label:close">×</button></div><div id="body"></div></dialog>
+</body></html>
