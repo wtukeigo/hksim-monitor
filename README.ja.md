@@ -89,7 +89,7 @@ bash build.sh                 # dist/hksim-monitor.zip を作る
 
 光源パターンは `scenes.py`、WCSim の読み取りは `wcsim.py`、日英の文言は `web/strings.js`（1つのキーに両言語）にあります。
 
-素粒子物理を学ぶ3つのアプリ [hep-tools](https://github.com/wtukeigo/hep-tools) のひとつです。
+素粒子物理の小さなアプリ集 [hep-tools](https://github.com/wtukeigo/hep-tools) のひとつです。
 
 ## ライセンスと出典
 
