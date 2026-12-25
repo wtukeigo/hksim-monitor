@@ -65,6 +65,12 @@ If the environment is missing or does not match, the app explains why and keeps 
 - **With your own WCSim setup**: load WCSim events you have generated yourself and compare how the light distribution changes with particle type and energy.
 - **As a research extension, not included here**: in a research setting, a dedicated reader can be added to study detailed hit times, or the positions where photons convert into electron–positron pairs. That requires data you are authorized to use and a dedicated environment.
 
+## For SK and HK researchers
+
+If you work on Super-Kamiokande (SK) or Hyper-Kamiokande (HK) and would like to open your collaboration’s Monte Carlo (MC) data in HKsim Monitor, please contact me. I’ve prepared a separate research version for this purpose.
+
+You can reach me through your collaboration’s internal channels or [open a GitHub issue](https://github.com/wtukeigo/hksim-monitor/issues/new). Issues are public, so please leave out data files and internal details.
+
 ## Run and build from source
 
 The viewer needs only Python 3.9 or later:
